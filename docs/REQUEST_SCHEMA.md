@@ -52,13 +52,17 @@ CareerOpsRequest
 
 ## Compatibility text
 
-For conversational clients, the request begins with:
+For conversational clients, the request begins with a single-line **unverified title hint**, followed by the existing compatibility prompt:
 
 ```text
+CO LinkedIn | #4453238792
+
 Analyze this job using CareerOps:
 ```
 
-and follows it with structured fields and preserved shared content. For build actions, the renderer also adds an **Execution requirements** section ahead of the shared source content. The JSON renderer includes the same wording as an optional top-level `execution_instructions` string (escaped as JSON), leaving all existing required v1.0 fields and action IDs unchanged. The guidance is derived from `action` during rendering; it is not a persisted `CareerOpsRequest` model property.
+The title uses explicit employer and role labels or a recognizable `Role at Employer` subject where supplied; otherwise it uses `CO <Source> | #<Posting ID>` (`unknown` when no ID is available). It is not a verified posting identity or a sidebar rename. All actions include a separate `Response requirements` section; JSON includes optional top-level `title_hint` and `response_instructions` strings. The v1.0 required fields, action IDs and shared content are preserved. Consumers must treat title hints as unverified and tolerate optional fields. The requested response starts with the verified copy-ready title, then source posting ID and verified CareerOps job key and analysis ID when available; retain the title on follow-ups and never fabricate IDs or claim a sidebar rename.
+
+The compatibility prompt is followed by structured fields and preserved shared content. For build actions, the renderer also adds an **Execution requirements** section ahead of the shared source content. The JSON renderer includes the same wording as an optional top-level `execution_instructions` string (escaped as JSON), leaving all existing required v1.0 fields and action IDs unchanged. The guidance is derived from `action` during rendering; it is not a persisted `CareerOpsRequest` model property.
 
 The additional guidance is a **compatibility-oriented client hint** for conversational destinations, not a claim that the Android client runs a renderer or has completed persistence. Parsers that only accept an exact list of JSON keys should be updated to tolerate this optional extension; the canonical action semantics belong to CareerOps Engine. Neither a generated request nor an analysis response alone verifies that the artifacts were created.
 
