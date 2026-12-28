@@ -2,8 +2,8 @@
 
 CareerOps Share is the Android intake edge for the CareerOps job-application pipeline. It appears in the Android Sharesheet, normalizes shared job postings, builds a structured CareerOps request, and routes that request through a selected local destination.
 
-**Published stable release:** `0.2.1`  
-**Current development:** `0.3.0` / versionCode `5` on `feature/v0.3.0-direct-share-presets`
+**Published stable GitHub release:** [`0.3.0`](https://github.com/DantyDCook/CareerOpsShare-Android/releases/tag/v0.3.0) (September 21, 2026)  
+**Default source version:** `0.3.0` / versionCode `5`; subsequent LocalCI changes include manifest-driven builds and retained diagnostics.
 
 ## v0.3.0 — Direct Share / Preset Routing
 
@@ -77,7 +77,11 @@ Android Sharing Shortcuts publish enabled CareerOps presets into the Direct Shar
 
 The app uses the modern Sharing Shortcuts mechanism rather than the deprecated `ChooserTargetService` path.
 
-## Preset editing
+## Validated Quick Share behavior
+
+The final v0.3 design separates saved Quick Share profiles from two explicit active Direct Share slots and independent regular-share defaults. Clearing the active slots preserves saved profiles. Earlier per-profile visibility and editor descriptions are historical; see [VALIDATION.md](VALIDATION.md) for accepted slot behavior and deferred custom-profile work.
+
+## Preset editing (earlier design)
 
 The in-app control panel can:
 
@@ -133,7 +137,7 @@ See [`docs/DESIGN.md`](docs/DESIGN.md) and [`docs/REQUEST_SCHEMA.md`](docs/REQUE
 
 The Android application version and request-schema version are independent.
 
-- Android app: `0.3.0` development
+- Android app: `0.3.0`
 - CareerOps request schema: `1.0`
 
 The request itself remains transport-neutral. Preset destination and model-routing metadata are not required to mutate the CareerOps request schema.
@@ -167,7 +171,7 @@ See:
 - [`docs/SIGNING.md`](docs/SIGNING.md)
 - [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md)
 
-The v0.3 feature branch does not change the release-signing identity or release workflow.
+The v0.3 release retained the permanent signing identity. Subsequent LocalCI build changes do not establish a new published release.
 
 ## Build configuration
 
@@ -177,8 +181,8 @@ The v0.3 feature branch does not change the release-signing identity or release 
 - minSdk: 26
 - Java: 17+
 - Kotlin: AGP 9 built-in Kotlin
-- development versionCode: 5
-- development versionName: 0.3.0
+- default versionCode: 5
+- default versionName: 0.3.0
 
 ## Development build
 
@@ -194,7 +198,7 @@ app\build\outputs\apk\debug\app-debug.apk
 
 ## v0.3 device acceptance targets
 
-Before v0.3 can merge/release, validate at minimum:
+Historical v0.3 acceptance targets, retained for regression testing:
 
 - ordinary CareerOps Share target still appears,
 - interactive review path still works,
@@ -210,7 +214,7 @@ Before v0.3 can merge/release, validate at minimum:
 - model preference persists without falsely claiming to switch the destination app's internal model,
 - v0.2.1 stable-signed install upgrades normally to a v0.3 RC signed by the same permanent key.
 
-Record signed-RC results in [`VALIDATION.md`](VALIDATION.md) before release.
+Historical signed-RC and device results are recorded in [`VALIDATION.md`](VALIDATION.md). Repeat applicable gates for subsequent releases.
 
 ## UI backlog
 
