@@ -114,7 +114,7 @@ class ShareParserTest {
 
         val rendered = CareerOpsRequestRenderer.toText(request)
 
-        assertTrue(rendered.startsWith("Analyze this job using CareerOps:"))
+        assertTrue(rendered.contains("\n\nAnalyze this job using CareerOps:\n\nCAREEROPS_REQUEST"))
         assertTrue(rendered.contains("action: ANALYZE_BUILD_STORE"))
         assertTrue(rendered.contains("job_id: 4453238792"))
     }
@@ -129,7 +129,7 @@ class ShareParserTest {
 
         val rendered = CareerOpsRequestRenderer.toText(request)
 
-        assertTrue(rendered.startsWith("Analyze this job using CareerOps:"))
+        assertTrue(rendered.contains("\n\nAnalyze this job using CareerOps:\n\nCAREEROPS_REQUEST"))
         assertTrue(rendered.contains("action: ANALYZE_BUILD_STORE_COVER_LETTER"))
         assertTrue(rendered.contains("job_id: 4477082512"))
         assertTrue(rendered.contains("ATS-readable resume and render BOTH DOCX and PDF"))
@@ -201,5 +201,24 @@ class ShareParserTest {
         assertTrue(json.contains("\"job_id\": \"abc123\""))
         assertTrue(json.contains("Role \\\"A\\\""))
         assertFalse(json.contains("\"destination\""))
+    }
+    @Test
+    fun threadTitleHintsAndResponseRulesApplyToAllActions() {
+        val labeled = ShareParser.parse(null, "Company: Example\nJob title: Data Analyst\nhttps://www.linkedin.com/jobs/view/4453238792/")
+        val subject = ShareParser.parse("Data Engineer at Acme", "https://www.linkedin.com/jobs/view/4453238792/")
+        val generic = ShareParser.parse("Check out this job at Acme:", "https://www.linkedin.com/jobs/view/4453238792/")
+        for (action in CareerOpsAction.entries) {
+            val request = CareerOpsRequest(action = action, job = labeled)
+            val text = CareerOpsRequestRenderer.toText(request)
+            val json = CareerOpsRequestRenderer.toJson(request)
+            assertTrue(text.startsWith("CO Example | Data Analyst\n"))
+            assertTrue(text.contains("Response requirements:"))
+            assertTrue(text.contains("Never invent identifiers"))
+            assertTrue(json.contains("\"title_hint\": \"CO Example | Data Analyst\""))
+            assertTrue(json.contains("\"response_instructions\""))
+        }
+        assertEquals("CO Acme | Data Engineer", CareerOpsThreadTitle.hint(subject))
+        assertEquals("CO LinkedIn | #4453238792", CareerOpsThreadTitle.hint(generic))
+        assertEquals("CO Shared text | #unknown", CareerOpsThreadTitle.hint(ShareParser.parse(null, "Unstructured content")))
     }
 }

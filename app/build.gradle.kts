@@ -40,8 +40,8 @@ android {
         minSdk = 26
         targetSdk = 36
         // Preserve literal defaults for existing hosted release-workflow version readers.
-        versionCode = 5
-        versionName = "0.3.0"
+        versionCode = 6
+        versionName = "0.3.1"
         // Protected LocalCI-only unsigned bundle versions are allocated by the publisher.
         if (localciUnsigned) {
             versionCode = requireNotNull(localciVersionCode)

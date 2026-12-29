@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — naming contract candidate
+
+- Lead conversational requests with a copy-ready, unverified thread-title hint; require verified titles and identifier receipts for every action.
+- Preserve the v1.0 job fields and execution requirements; add optional JSON presentation hints.
+- No networking, sidebar automation or publisher changes.
+
 ## 0.3.0 — in development
 
 - Started preset-driven routing architecture.

@@ -43,9 +43,10 @@ fun main() {
     val text = CareerOpsRequestRenderer.toText(request)
     val json = CareerOpsRequestRenderer.toJson(request)
 
-    check("CareerOps compatibility prefix", text.startsWith("Analyze this job using CareerOps:"))
+    check("CareerOps compatibility prefix", text.startsWith("CO LinkedIn | #4458683736\n") && text.contains("Analyze this job using CareerOps:"))
     check("Action included", text.contains("action: ANALYZE_BUILD_STORE"))
     check("JSON schema included", json.contains("\"schema_version\": \"1.0\""))
 
+    check("Response instructions", text.contains("Never invent identifiers") && json.contains("\"response_instructions\""))
     println("All v0.2 ShareParser smoke tests passed.")
 }
